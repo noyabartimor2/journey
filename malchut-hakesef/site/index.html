@@ -356,6 +356,34 @@
   .sale-bar .sale-item em{white-space:nowrap}
   @media (prefers-reduced-motion:reduce){.sale-item+.sale-item{display:none}}
 
+  /* --- BLACK FRIDAY --- */
+  .sale-bar{background:linear-gradient(90deg,#0a0a0c,#9c0f26 30%,#e0243c 50%,#9c0f26 70%,#0a0a0c);border-bottom:3px solid var(--gold)}
+  .sale-item{font-size:clamp(22px,6.6vw,32px);letter-spacing:.02em}
+  .sale-item em{color:#fff;background:#000;border:2px solid var(--gold);border-radius:8px;padding:0 10px;text-shadow:0 0 12px rgba(243,217,139,.7)}
+  .mega.bf{border:3px solid var(--gold);background:radial-gradient(110% 60% at 50% 0%,rgba(224,36,60,.7),transparent 70%),radial-gradient(90% 50% at 50% 100%,rgba(212,175,55,.25),transparent 70%),#050505;box-shadow:0 0 0 6px rgba(224,36,60,.35),0 0 70px rgba(224,36,60,.55);animation:bfpulse 1.6s ease-in-out infinite}
+  @keyframes bfpulse{50%{box-shadow:0 0 0 6px rgba(224,36,60,.6),0 0 100px rgba(224,36,60,.85)}}
+  .mega.bf .mega-tag{background:linear-gradient(180deg,#f7e3a0,#c9a23a);color:#1a0508;font-size:clamp(15px,4.4vw,19px)}
+  .bf-title{margin:6px 0 0;display:grid;line-height:.92;font-family:'Heebo','Arial Black',Impact,sans-serif;font-weight:900;font-size:clamp(66px,23vw,128px);letter-spacing:.02em;direction:ltr}
+  .bf-title span:first-child{color:#fff;text-shadow:0 0 28px rgba(255,255,255,.35)}
+  .bf-title span:last-child{background:linear-gradient(180deg,#fff3c4,#d4af37 55%,#9b6f14);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(224,36,60,.8))}
+  .bf-off{margin:2px 0 0;display:flex;justify-content:center;align-items:baseline;gap:12px;direction:rtl}
+  .bf-off b{font-size:clamp(70px,22vw,120px);font-weight:900;line-height:1;color:#ff2a45;text-shadow:0 0 34px rgba(255,42,69,.7);animation:blinkoff 1.2s steps(2,jump-none) infinite}
+  @keyframes blinkoff{50%{color:#ff7686}}
+  .bf-off span{font-size:clamp(34px,10vw,56px);font-weight:900;color:#fff}
+  .mega.bf .mega-price b{color:var(--gold-l);text-shadow:0 0 34px rgba(243,217,139,.65)}
+  .bf-jump{margin:14px 0 0;font-size:clamp(18px,5vw,23px);font-weight:800;color:#ff8a99}
+  .mega.bf .mega-clock{margin:4px 0 0}
+  .mega.bf .mega-clock b{display:inline-block;padding:6px 18px;border-radius:14px;border:2px solid #ff4d63;background:#14060a;font-size:clamp(44px,13.6vw,70px);color:#fff;text-shadow:0 0 18px rgba(255,59,85,.7);vertical-align:baseline}
+  .mega.bf .mega-cond{font-weight:800;color:#fff}
+  .off-badge{display:inline-block;margin:0 0 6px;padding:6px 22px;border-radius:99px;background:#e0243c;color:#fff;font-weight:900;font-size:clamp(20px,6vw,28px);box-shadow:0 0 28px rgba(224,36,60,.6)}
+  .off-badge b{font-size:1.5em;color:#fff3c4}
+  .rip-new{color:var(--gold-l)!important;text-shadow:0 0 30px rgba(243,217,139,.6)!important}
+  .jump-warn{margin:10px 0 0;padding:10px 14px;border:2px dashed #ff4d63;border-radius:12px;background:rgba(224,36,60,.14);font-weight:800;color:#ffd0d6;font-size:clamp(15.5px,4.4vw,19px)}
+  .over-note{margin:12px 0 0;color:var(--mute);font-weight:700}
+  .sale-timer .sale-tag{background:#000;color:var(--gold-l);border:2px solid var(--gold)}
+  .sale-clock b{border-color:#ff2a45}
+  @media (prefers-reduced-motion:reduce){.mega.bf,.bf-off b{animation:none}}
+
   /* reveal */
   .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .js .rv.in{opacity:1;transform:none}
@@ -369,12 +397,12 @@
 
 
 <!-- 1. HERO -->
-<div class="sale-bar sale-only" id="sale-bar" role="region" aria-label="מבצע מטורף: 520 שקלים במקום 888, וקורס שלם במתנה. עד מחר ב-12:00 או ל-25 הנשים הראשונות">
+<div class="sale-bar sale-only" id="sale-bar" role="region" aria-label="בלאק פריידיי: 56 אחוז הנחה, 389 שקלים במקום 888, מבצע של פעם בשנה, 3 שעות בלבד">
   <div class="sale-track" aria-hidden="true">
-    <span class="sale-item"><i>✦</i><em>מבצע מטורף · 1+1</em><i>✦</i><span>520 ₪ במקום 888 ₪</span><i>✦</i><span>קורס שלם במתנה</span><i>✦</i><em>עד מחר 12:00</em><i>✦</i><span>או ל-25 הראשונות</span><i>✦</i></span>
-    <span class="sale-item"><i>✦</i><em>מבצע מטורף · 1+1</em><i>✦</i><span>520 ₪ במקום 888 ₪</span><i>✦</i><span>קורס שלם במתנה</span><i>✦</i><em>עד מחר 12:00</em><i>✦</i><span>או ל-25 הראשונות</span><i>✦</i></span>
+    <span class="sale-item"><i>✦</i><em>BLACK FRIDAY</em><i>✦</i><span>56% הנחה</span><i>✦</i><span>389 ₪ במקום 888 ₪</span><i>✦</i><em>מבצע של פעם בשנה</em><i>✦</i><span>3 שעות בלבד</span><i>✦</i></span>
+    <span class="sale-item"><i>✦</i><em>BLACK FRIDAY</em><i>✦</i><span>56% הנחה</span><i>✦</i><span>389 ₪ במקום 888 ₪</span><i>✦</i><em>מבצע של פעם בשנה</em><i>✦</i><span>3 שעות בלבד</span><i>✦</i></span>
   </div>
-  <span class="sr" style="position:absolute;left:-9999px">מבצע מטורף: 520 שקלים במקום 888 שקלים, וקורס עוצמה פנימית במתנה. בתוקף עד מחר ב-12:00 או ל-25 הנשים הראשונות שרוכשות.</span>
+  <span class="sr" style="position:absolute;left:-9999px">בלאק פריידיי: 56 אחוז הנחה. 389 שקלים במקום 888 שקלים, ל-3 שעות בלבד. אחרי זה המחיר קופץ בחזרה ל-888.</span>
 </div>
 <main id="main">
 <section class="hero">
@@ -401,13 +429,14 @@
     <a class="btn inline" href="#join">אני רוצה להיכנס לממלכה</a>
     <p class="proof">מעל 60 נשים כבר עברו את "קוד הכסף" · גישה מיידית · בקצב שלך</p>
 
-    <div class="mega sale-only">
-      <span class="mega-tag">מבצע מטורף · לא יוארך</span>
-      <p class="mega-h">קונות אחד,<br><em>מקבלות שניים.</em></p>
-      <p class="mega-sub">ממלכת הכסף + קורס "עוצמה פנימית" במתנה</p>
-      <p class="mega-price"><s>888 ₪</s><b>520 ₪</b></p>
-      <p class="mega-clock" role="timer" aria-label="הזמן שנשאר למבצע">נגמר בעוד <b data-t="full">00:00:00</b></p>
-      <p class="mega-cond">בתוקף עד מחר ב-12:00 <strong>או</strong> ל-25 הנשים הראשונות שרוכשות, מה שקורה קודם.</p>
+    <div class="mega bf sale-only">
+      <span class="mega-tag">מבצע של פעם בשנה</span>
+      <p class="bf-title" aria-label="בלאק פריידיי"><span>BLACK</span><span>FRIDAY</span></p>
+      <p class="bf-off"><b>56%</b><span>הנחה</span></p>
+      <p class="mega-price"><s>888 ₪</s><b>389 ₪</b></p>
+      <p class="bf-jump">המחיר קופץ בחזרה ל-888 ₪ בעוד</p>
+      <p class="mega-clock" role="timer" aria-label="הזמן שנשאר למבצע"><b data-t="full">00:00:00</b></p>
+      <p class="mega-cond">הנחה של פעם בשנה, ל-3 שעות בלבד. <strong>אחרי זה זה נגמר.</strong></p>
     </div>
   </div>
 </section>
@@ -858,30 +887,6 @@
   </div>
 </section>
 
-<!-- GIFT: 1+1 -->
-<section class="gift sale-only" id="gift">
-  <div class="wrap">
-    <p class="eyebrow rv">מתנה בלעדית, רק במבצע</p>
-    <h2 class="rv">קורס שלם במתנה:<br><span class="gold">עוצמה פנימית</span></h2>
-    <div class="duo rv" role="img" aria-label="ממלכת הכסף ועוד קורס עוצמה פנימית במתנה">
-      <div class="cv"><div class="arch"><img src="assets/noya.jpg" width="1100" height="880" alt="" loading="lazy"></div><div class="ct"><small>הקורס של נויה ברטימור</small><b>ממלכת<br>הכסף</b></div></div>
-      <span class="plus" aria-hidden="true">+</span>
-      <div class="cv gift"><span class="gift-rib">מתנה</span><div class="arch"><img src="assets/noya.jpg" width="1100" height="880" alt="" loading="lazy"></div><div class="ct"><small>הקורס של נויה ברטימור</small><b>עוצמה<br>פנימית</b></div></div>
-    </div>
-    <p class="t rv center" style="margin-top:26px">קורס שמעורר אותך <b style="color:var(--gold-l)">לעוצמה הנשית שלך</b>, ומדבר איתך על:</p>
-    <ul class="gift-list rv">
-      <li>ביטחון עצמי</li>
-      <li>אהבה עצמית</li>
-      <li>ערך עצמי</li>
-      <li>עוצמה נשית</li>
-    </ul>
-    <p class="t rv center">קודם מרפאות את הזהות השורדת בממלכת הכסף, ואז בונות את העוצמה הפנימית שמחזיקה את זה. <b style="color:var(--gold-l)">בלי תשלום נוסף.</b></p>
-    <p class="gift-cond rv">המתנה בתוקף עד מחר ב-12:00 <strong>או</strong> ל-25 הנשים הראשונות שרוכשות, מה שקורה קודם.</p>
-  </div>
-</section>
-
-<hr class="divider sale-only">
-
 <!-- 10. OFFER -->
 <section class="offer" id="offer">
   <div class="wrap">
@@ -896,14 +901,13 @@
       <li><span>חוברות עבודה ותרגילים</span><span class="v">שווי 700 ₪</span></li>
       <li><span>משחקי תודעה</span><span class="v">שווי 500 ₪</span></li>
       <li><span>ספריית ההעשרה</span><span class="v">שווי 900 ₪</span></li>
-      <li class="sale-only gift-row"><span>מתנה: קורס "עוצמה פנימית"</span><span class="v">מתנה</span></li>
     </ul>
     <div class="total rv"><span>סה"כ שווי:</span><s>5,250 ₪</s></div>
 
     <div class="box rv" id="join">
       <div class="sale-timer sale-only" id="sale-timer" role="timer" aria-label="הזמן שנשאר למבצע">
-        <span class="sale-tag">מבצע מטורף · 1+1 · לא יוארך</span>
-        <span class="lbl">המבצע נגמר בעוד</span>
+        <span class="sale-tag">BLACK FRIDAY · 56% הנחה · פעם בשנה</span>
+        <span class="lbl">המחיר קופץ בחזרה ל-888 ₪ בעוד</span>
         <div class="sale-clock" aria-hidden="true">
           <span class="u"><b id="t-h">24</b><small>שעות</small></span><span class="sep">:</span>
           <span class="u"><b id="t-m">00</b><small>דקות</small></span><span class="sep">:</span>
@@ -913,27 +917,28 @@
       <div class="price">
         <div class="reg">ידע בשווי 5,250 ₪</div>
         <div class="sale-only">
-          <div class="rip" id="rip" role="img" aria-label="מחיר רגיל 888 שקלים. מחיר המבצע: 520 שקלים">
+          <p class="off-badge"><b>56%</b> הנחה</p>
+          <div class="rip" id="rip" role="img" aria-label="מחיר רגיל 888 שקלים. מחיר בלאק פריידיי: 389 שקלים">
             <span class="rip-label l-old">מחיר רגיל</span>
             <div class="rip-stage" aria-hidden="true">
               <span class="rip-half ra">888 ₪</span>
               <span class="rip-half rb">888 ₪</span>
               <svg class="rip-crack" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="-2,74 10,64 22,70 34,56 46,62 58,46 70,52 82,34 94,40 102,28" pathLength="100"/></svg>
-              <span class="rip-new">520 ₪</span>
+              <span class="rip-new">389 ₪</span>
             </div>
-            <span class="rip-label l-new">במקום 888 ₪, רק עכשיו</span>
+            <span class="rip-label l-new">מחיר בלאק פריידיי, רק עכשיו</span>
           </div>
-          <p class="pay2">או <b>2 תשלומים של 260 ₪</b></p>
-          <p class="gift-line">+ קורס "עוצמה פנימית" במתנה</p>
-          <p class="cond">בתוקף עד מחר ב-12:00 <strong>או</strong> ל-25 הנשים הראשונות שרוכשות, מה שקורה קודם.</p>
-          <p class="sale-note"><b>אין צורך בקוד קופון.</b> ההנחה כבר קיימת במחיר. זה מבצע אקסלוסיבי.</p>
+          <p class="jump-warn">⚠ המחיר קופץ בחזרה ל-888 ₪ כשהטיימר נגמר</p>
+          <p class="cond">מבצע בלאק פריידיי של פעם בשנה, ל-3 שעות בלבד. אין הארכות.</p>
+          <p class="sale-note"><b>אין צורך בקוד קופון.</b> ההנחה כבר קיימת במחיר.</p>
         </div>
         <div class="reg-only">
           <span class="now">888 ₪</span>
           <p class="inst">או 296 ₪ ב-3 תשלומים</p>
+          <p class="over-note">מבצע הבלאק פריידיי הסתיים והמחיר חזר ל-888 ₪.</p>
         </div>
       </div>
-      <a class="btn buy" id="buy" href="https://pay.grow.link/NjM1MDI~cb0a01f50d9418cecfa27849cfd9fcdb-Mzk4OTAwMQ" rel="noopener">אני נכנסת לממלכה<small>גישה מיידית · <span class="sale-only">520 ₪ במקום 888 ₪ · קורס מתנה</span><span class="reg-only">888 ₪</span></small></a>
+      <a class="btn buy" id="buy" href="https://pay.grow.link/NjM1MDI~cb0a01f50d9418cecfa27849cfd9fcdb-Mzk4OTAwMQ" rel="noopener">אני נכנסת לממלכה<small>גישה מיידית · <span class="sale-only">389 ₪ במקום 888 ₪ · בלאק פריידיי</span><span class="reg-only">888 ₪</span></small></a>
       <p class="fine2">כולל מע״מ · כל הממלכה נפתחת לך מיד · גישה לכל החיים · מכל מקום, בקצב שלך</p>
       <p class="fine2 terms-line">בלחיצה על הכפתור את מאשרת את <a href="terms.html">התקנון</a>: <strong>מרגע הרכישה לא ניתן לקבל החזר</strong>, והמוצר אינו מתחייב לתוצאה ואינו מחליף ייעוץ מקצועי.</p>
     </div>
@@ -1037,7 +1042,7 @@
 </footer>
 
 
-<div class="sticky" id="sticky"><a class="btn" href="#join">אני נכנסת לממלכה<small><span class="sale-only">מבצע 1+1 · 520 ₪ במקום 888 ₪ · נגמר בעוד <b data-t="full">00:00:00</b></span><span class="reg-only">888 ₪ · או 296 ₪ ב-3 תשלומים</span></small></a></div>
+<div class="sticky" id="sticky"><a class="btn" href="#join">אני נכנסת לממלכה<small><span class="sale-only">BLACK FRIDAY · 389 ₪ · קופץ ל-888 בעוד <b data-t="full">00:00:00</b></span><span class="reg-only">888 ₪ · או 296 ₪ ב-3 תשלומים</span></small></a></div>
 
 <script>
   // reveal on scroll
@@ -1077,7 +1082,7 @@
 
   // ---- מבצע: למלא ----
   // תאריך ושעת סיום המבצע (לפי שעון UTC). אחרי הזמן הזה הדף חוזר אוטומטית למחיר הרגיל, 888 ₪.
-  var SALE_END = "2026-11-03T10:00:00Z";   // 03.11.2026 12:00 שעון ישראל
+  var SALE_END = "2026-11-27T14:11:25Z";   // 27.11.2026 16:11 שעון ישראל
   // להפסקה מיידית של המבצע בדף (למשל כשנרשמו 25 נשים): לשנות ל-false
   var SALE_ACTIVE = true;
   // קישורי התשלום ב-GROW: מחיר מבצע (555 ₪) ומחיר רגיל (888 ₪). חשוב שיתאימו למחיר שמוגדר בכל קישור.
