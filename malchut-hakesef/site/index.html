@@ -397,6 +397,18 @@
   .jump-warn b{font-size:1.25em;color:#ff4d63;white-space:nowrap}
   @media (prefers-reduced-motion:reduce){.up-title em{animation:none}}
 
+  .pv-box{position:relative;max-width:640px;margin:26px auto 0;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:2px solid var(--gold);background:#0a0a0c center/cover no-repeat;box-shadow:0 14px 44px rgba(0,0,0,.6),0 0 50px rgba(212,175,55,.3)}
+  .pv-box::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 50% 50%,rgba(94,15,28,.15),rgba(10,10,12,.65))}
+  .pv-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+  .pv-play{position:absolute;inset:0;z-index:1;display:grid;place-items:center;width:100%;border:0;background:none;cursor:pointer;color:inherit;font:inherit}
+  .pv-play i{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:linear-gradient(180deg,#f7e3a0,#c9a23a);box-shadow:0 0 0 8px rgba(243,217,139,.2),0 0 40px rgba(243,217,139,.55);animation:pv-pulse 2s ease-in-out infinite}
+  .pv-play i::after{content:"";margin-inline-start:-6px;border-style:solid;border-width:14px 0 14px 24px;border-color:transparent transparent transparent #1a1405}
+  .pv-play span{position:absolute;bottom:12px;inset-inline:0;text-align:center;font-weight:700;font-size:15px;color:#fff;text-shadow:0 1px 8px #000}
+  @keyframes pv-pulse{0%,100%{box-shadow:0 0 0 8px rgba(243,217,139,.2),0 0 30px rgba(243,217,139,.4)}50%{box-shadow:0 0 0 12px rgba(243,217,139,.28),0 0 54px rgba(243,217,139,.75)}}
+  .pv-note{text-align:center;color:var(--mute);font-size:15px;margin:12px 0 0}
+  .preview[hidden]{display:none}
+  @media (prefers-reduced-motion:reduce){.pv-play i{animation:none}}
+
   /* reveal */
   .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .js .rv.in{opacity:1;transform:none}
@@ -803,6 +815,19 @@
 
 <hr class="divider">
 
+<!-- PREVIEW: taste of the course (YouTube link set in PREVIEW_URL) -->
+<section class="preview" id="preview" hidden>
+  <div class="wrap">
+    <p class="eyebrow rv">טעימה מהקורס</p>
+    <h2 class="rv" style="font-size:clamp(28px,7.6vw,42px)">שימי אוזניות וצפי<br>בשיעור קצר מבפנים</h2>
+    <p class="sub rv">ככה נראה ונשמע התהליך בממלכת הכסף.</p>
+    <div class="pv-box rv" id="pv-box"></div>
+    <p class="pv-note rv">מומלץ לצפות עם קול 🔊</p>
+  </div>
+</section>
+
+<hr class="divider">
+
 <!-- 6. NOT X -->
 <section class="notx">
   <div class="wrap">
@@ -1116,6 +1141,22 @@
       if(calm||!('IntersectionObserver' in window)){r.classList.add('go','done')}
       else new IntersectionObserver(function(es,o){if(es[0].isIntersecting){r.classList.add('go');o.disconnect()}},{threshold:.6}).observe(r);
     }
+  })();
+
+  // ---- טעימה מהקורס: קישור יוטיוב לקטע קצר (למשל https://youtu.be/XXXXXXXXXXX). ריק = הסקשן לא מוצג ----
+  var PREVIEW_URL = "";
+  (function(){
+    var box=document.getElementById('pv-box'),sec=document.getElementById('preview');
+    if(!box||!PREVIEW_URL)return;
+    function ytId(u){var m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:'')}
+    if(PREVIEW_URL==='__placeholder__'){box.innerHTML='<div style="position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center;color:var(--gold-l);font-weight:700">▶ הסרטון יופיע כאן</div>';sec.hidden=false;return}
+    var id=ytId(PREVIEW_URL);if(!id)return;
+    box.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)';
+    box.innerHTML='<button type="button" class="pv-play" aria-label="לצפייה בטעימה מהקורס"><i aria-hidden="true"></i><span>לחצי לצפייה, עם קול</span></button>';
+    box.firstChild.addEventListener('click',function(){
+      box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="טעימה מהקורס ממלכת הכסף" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    });
+    sec.hidden=false;
   })();
 
   // checkout click tracking
