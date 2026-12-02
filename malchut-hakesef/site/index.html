@@ -407,8 +407,11 @@
   @keyframes pv-pulse{0%,100%{box-shadow:0 0 0 8px rgba(243,217,139,.2),0 0 30px rgba(243,217,139,.4)}50%{box-shadow:0 0 0 12px rgba(243,217,139,.28),0 0 54px rgba(243,217,139,.75)}}
   .pv-note{text-align:center;color:var(--mute);font-size:15px;margin:12px 0 0}
   .preview[hidden]{display:none}
-  .pv-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:22px auto 0}
+  .pv-glimpse{text-align:center;margin:34px 0 0;font-weight:800;font-size:clamp(20px,5.6vw,28px);color:var(--gold-l)}
+  .pv-shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:960px;margin:16px auto 0}
+  .pv-shots figure:last-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
   .pv-shots figure{margin:0;border-radius:14px;overflow:hidden;border:1.5px solid rgba(243,217,139,.55);box-shadow:0 8px 26px rgba(0,0,0,.55);background:#0a0a0c}
+  @media (min-width:720px){.pv-shots{grid-template-columns:repeat(6,1fr);gap:16px}.pv-shots figure{grid-column:span 2}.pv-shots figure:nth-child(4){grid-column:2/4}.pv-shots figure:last-child{grid-column:4/6;width:auto}}
   .pv-shots img{display:block;width:100%;height:auto}
   @media (prefers-reduced-motion:reduce){.pv-play i{animation:none}}
 
@@ -826,9 +829,13 @@
     <p class="sub rv">ככה נראה ונשמע התהליך בממלכת הכסף.</p>
     <div class="pv-box rv" id="pv-box"></div>
     <p class="pv-note rv">מומלץ לצפות עם קול 🔊</p>
+    <p class="pv-glimpse rv">הצצה קטנה למה שמחכה לך בפנים</p>
     <div class="pv-shots rv" id="pv-shots">
-      <figure><img src="assets/preview-1.jpg" alt="צילום מסך ממה שמקבלות בתוך הקורס" loading="lazy"></figure>
-      <figure><img src="assets/preview-2.jpg" alt="צילום מסך נוסף ממה שמקבלות בתוך הקורס" loading="lazy"></figure>
+      <figure><img src="assets/preview/p1.webp" alt="להתאהב בכסף מחדש, תוכן מתוך ממלכת הכסף" width="640" height="360" loading="lazy"></figure>
+      <figure><img src="assets/preview/p2.webp" alt="מדיטציית האומץ, תוכן מתוך ממלכת הכסף" width="640" height="360" loading="lazy"></figure>
+      <figure><img src="assets/preview/p3.webp" alt="מדיטציית שפע, תוכן מתוך ממלכת הכסף" width="640" height="360" loading="lazy"></figure>
+      <figure><img src="assets/preview/p4.webp" alt="מדיטציית BLESS, תוכן מתוך ממלכת הכסף" width="640" height="360" loading="lazy"></figure>
+      <figure><img src="assets/preview/p5.webp" alt="שיחות עם אלוהים, תוכן מתוך ממלכת הכסף" width="640" height="360" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -1151,7 +1158,7 @@
   })();
 
   // ---- טעימה מהקורס: קישור יוטיוב לקטע קצר (למשל https://youtu.be/XXXXXXXXXXX). ריק = הסקשן לא מוצג ----
-  var PREVIEW_URL = "";
+  var PREVIEW_URL = "https://youtu.be/oN_BPAfIP-Y";
   (function(){
     var box=document.getElementById('pv-box'),sec=document.getElementById('preview');
     if(!box||!PREVIEW_URL)return;
@@ -1164,16 +1171,6 @@
       box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="טעימה מהקורס ממלכת הכסף" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     });
     sec.hidden=false;
-  })();
-
-  (function(){
-    var sh=document.getElementById('pv-shots'),sec=document.getElementById('preview');
-    if(!sh||!sec)return;
-    sh.querySelectorAll('img').forEach(function(im){
-      function ok(){sec.hidden=false}
-      function bad(){var f=im.parentNode;f.parentNode&&f.parentNode.removeChild(f);if(!sh.querySelector('figure'))sh.style.display='none'}
-      if(im.complete){im.naturalWidth?ok():bad()}else{im.addEventListener('load',ok);im.addEventListener('error',bad)}
-    });
   })();
 
   // checkout click tracking
