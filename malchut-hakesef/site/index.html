@@ -407,6 +407,9 @@
   @keyframes pv-pulse{0%,100%{box-shadow:0 0 0 8px rgba(243,217,139,.2),0 0 30px rgba(243,217,139,.4)}50%{box-shadow:0 0 0 12px rgba(243,217,139,.28),0 0 54px rgba(243,217,139,.75)}}
   .pv-note{text-align:center;color:var(--mute);font-size:15px;margin:12px 0 0}
   .preview[hidden]{display:none}
+  .pv-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:22px auto 0}
+  .pv-shots figure{margin:0;border-radius:14px;overflow:hidden;border:1.5px solid rgba(243,217,139,.55);box-shadow:0 8px 26px rgba(0,0,0,.55);background:#0a0a0c}
+  .pv-shots img{display:block;width:100%;height:auto}
   @media (prefers-reduced-motion:reduce){.pv-play i{animation:none}}
 
   /* reveal */
@@ -823,6 +826,10 @@
     <p class="sub rv">ככה נראה ונשמע התהליך בממלכת הכסף.</p>
     <div class="pv-box rv" id="pv-box"></div>
     <p class="pv-note rv">מומלץ לצפות עם קול 🔊</p>
+    <div class="pv-shots rv" id="pv-shots">
+      <figure><img src="assets/preview-1.jpg" alt="צילום מסך ממה שמקבלות בתוך הקורס" loading="lazy"></figure>
+      <figure><img src="assets/preview-2.jpg" alt="צילום מסך נוסף ממה שמקבלות בתוך הקורס" loading="lazy"></figure>
+    </div>
   </div>
 </section>
 
@@ -1157,6 +1164,16 @@
       box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="טעימה מהקורס ממלכת הכסף" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     });
     sec.hidden=false;
+  })();
+
+  (function(){
+    var sh=document.getElementById('pv-shots'),sec=document.getElementById('preview');
+    if(!sh||!sec)return;
+    sh.querySelectorAll('img').forEach(function(im){
+      function ok(){sec.hidden=false}
+      function bad(){var f=im.parentNode;f.parentNode&&f.parentNode.removeChild(f);if(!sh.querySelector('figure'))sh.style.display='none'}
+      if(im.complete){im.naturalWidth?ok():bad()}else{im.addEventListener('load',ok);im.addEventListener('error',bad)}
+    });
   })();
 
   // checkout click tracking
