@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ממלכת הכסף | נויה ברטימור</title>
-<meta name="description" content="מעטפת דיגיטלית למערכת היחסים שלך עם כסף. לא עוד קורס שפע. 888 ₪, או 296 ₪ ב-3 תשלומים.">
+<meta name="description" content="מעטפת דיגיטלית למערכת היחסים שלך עם כסף. לא עוד קורס שפע.">
 <meta name="theme-color" content="#0a0a0c">
 <meta property="og:title" content="ממלכת הכסף | נויה ברטימור">
 <meta property="og:description" content="מזל טוב. הבנת שבא לך להיות עשירה. אז למה לזמן כסף מרגיש כמו מלחמה מתישה?">
@@ -384,6 +384,19 @@
   .sale-clock b{border-color:#ff2a45}
   @media (prefers-reduced-motion:reduce){.mega.bf,.bf-off b{animation:none}}
 
+  /* --- price-up urgency (Dec) --- */
+  .bar-clock{direction:rtl;text-align:center;background:#000;color:#fff;font-weight:800;font-size:clamp(16px,4.6vw,20px);padding:5px 8px;border-top:1px solid rgba(243,217,139,.45)}
+  .bar-clock b{font-variant-numeric:tabular-nums;color:var(--gold-l);font-size:1.3em;letter-spacing:.04em;vertical-align:-1px}
+  .up-title{margin:10px 0 0;font-size:clamp(46px,14vw,82px);font-weight:900;line-height:1.04;color:#fff}
+  .up-title em{font-style:normal;color:#ff2a45;text-shadow:0 0 34px rgba(255,42,69,.75);animation:blinkoff 1.2s steps(2,jump-none) infinite}
+  .up-now{margin:10px 0 0}
+  .up-now small{display:block;font-size:clamp(17px,4.6vw,21px);color:#efe9d9;font-weight:700}
+  .up-now b{display:block;font-size:clamp(78px,25vw,132px);font-weight:900;line-height:1;color:var(--gold-l);text-shadow:0 0 34px rgba(243,217,139,.65)}
+  .up-next{margin:6px 0 0;font-size:clamp(24px,7vw,34px);font-weight:800;color:#ff8a99}
+  .up-next b{color:#ff2a45;font-size:1.3em;text-shadow:0 0 22px rgba(255,42,69,.6)}
+  .jump-warn b{font-size:1.25em;color:#ff4d63;white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){.up-title em{animation:none}}
+
   /* reveal */
   .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .js .rv.in{opacity:1;transform:none}
@@ -397,12 +410,13 @@
 
 
 <!-- 1. HERO -->
-<div class="sale-bar sale-only" id="sale-bar" role="region" aria-label="בלאק פריידיי: 56 אחוז הנחה, 389 שקלים במקום 888, מבצע של פעם בשנה, 3 שעות בלבד">
+<div class="sale-bar sale-only" id="sale-bar" role="region" aria-label="מחר ב-18:00 המחיר עולה ל-1,200 שקלים. היום 790 שקלים בלבד">
   <div class="sale-track" aria-hidden="true">
-    <span class="sale-item"><i>✦</i><em>BLACK FRIDAY</em><i>✦</i><span>56% הנחה</span><i>✦</i><span>389 ₪ במקום 888 ₪</span><i>✦</i><em>מבצע של פעם בשנה</em><i>✦</i><span>3 שעות בלבד</span><i>✦</i></span>
-    <span class="sale-item"><i>✦</i><em>BLACK FRIDAY</em><i>✦</i><span>56% הנחה</span><i>✦</i><span>389 ₪ במקום 888 ₪</span><i>✦</i><em>מבצע של פעם בשנה</em><i>✦</i><span>3 שעות בלבד</span><i>✦</i></span>
+    <span class="sale-item"><i>⚠</i><em>מחר ב-18:00 המחיר עולה ל-1,200 ₪</em><i>⚠</i><span>היום 790 ₪ בלבד</span><i>⚠</i><em>ההזדמנות האחרונה</em><i>⚠</i></span>
+    <span class="sale-item"><i>⚠</i><em>מחר ב-18:00 המחיר עולה ל-1,200 ₪</em><i>⚠</i><span>היום 790 ₪ בלבד</span><i>⚠</i><em>ההזדמנות האחרונה</em><i>⚠</i></span>
   </div>
-  <span class="sr" style="position:absolute;left:-9999px">בלאק פריידיי: 56 אחוז הנחה. 389 שקלים במקום 888 שקלים, ל-3 שעות בלבד. אחרי זה המחיר קופץ בחזרה ל-888.</span>
+  <div class="bar-clock" aria-hidden="true">נשארו <b data-t="full">00:00:00</b> עד שהמחיר עולה</div>
+  <span class="sr" style="position:absolute;left:-9999px">מחר ב-18:00 המחיר עולה ל-1,200 שקלים. היום 790 שקלים בלבד.</span>
 </div>
 <main id="main">
 <section class="hero">
@@ -430,13 +444,13 @@
     <p class="proof">מעל 60 נשים כבר עברו את "קוד הכסף" · גישה מיידית · בקצב שלך</p>
 
     <div class="mega bf sale-only">
-      <span class="mega-tag">מבצע של פעם בשנה</span>
-      <p class="bf-title" aria-label="בלאק פריידיי"><span>BLACK</span><span>FRIDAY</span></p>
-      <p class="bf-off"><b>56%</b><span>הנחה</span></p>
-      <p class="mega-price"><s>888 ₪</s><b>389 ₪</b></p>
-      <p class="bf-jump">המחיר קופץ בחזרה ל-888 ₪ בעוד</p>
-      <p class="mega-clock" role="timer" aria-label="הזמן שנשאר למבצע"><b data-t="full">00:00:00</b></p>
-      <p class="mega-cond">הנחה של פעם בשנה, ל-3 שעות בלבד. <strong>אחרי זה זה נגמר.</strong></p>
+      <span class="mega-tag">ההזדמנות האחרונה</span>
+      <p class="up-title">המחיר עולה<br><em>מחר ב-18:00</em></p>
+      <p class="up-now"><small>המחיר עד אז</small><b>790 ₪</b></p>
+      <p class="up-next">מחר: <b>1,200 ₪</b></p>
+      <p class="bf-jump">המחיר עולה ל-1,200 ₪ בעוד</p>
+      <p class="mega-clock" role="timer" aria-label="הזמן שנשאר עד העלאת המחיר"><b data-t="full">00:00:00</b></p>
+      <p class="mega-cond">בסיום הטיימר המחיר עולה. <strong>790 ₪ רק עד מחר ב-18:00.</strong></p>
     </div>
   </div>
 </section>
@@ -906,8 +920,8 @@
 
     <div class="box rv" id="join">
       <div class="sale-timer sale-only" id="sale-timer" role="timer" aria-label="הזמן שנשאר למבצע">
-        <span class="sale-tag">BLACK FRIDAY · 56% הנחה · פעם בשנה</span>
-        <span class="lbl">המחיר קופץ בחזרה ל-888 ₪ בעוד</span>
+        <span class="sale-tag">ההזדמנות האחרונה · המחיר עולה מחר</span>
+        <span class="lbl">המחיר עולה ל-1,200 ₪ בעוד</span>
         <div class="sale-clock" aria-hidden="true">
           <span class="u"><b id="t-h">24</b><small>שעות</small></span><span class="sep">:</span>
           <span class="u"><b id="t-m">00</b><small>דקות</small></span><span class="sep">:</span>
@@ -917,27 +931,16 @@
       <div class="price">
         <div class="reg">ידע בשווי 5,250 ₪</div>
         <div class="sale-only">
-          <p class="off-badge"><b>56%</b> הנחה</p>
-          <div class="rip" id="rip" role="img" aria-label="מחיר רגיל 888 שקלים. מחיר בלאק פריידיי: 389 שקלים">
-            <span class="rip-label l-old">מחיר רגיל</span>
-            <div class="rip-stage" aria-hidden="true">
-              <span class="rip-half ra">888 ₪</span>
-              <span class="rip-half rb">888 ₪</span>
-              <svg class="rip-crack" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="-2,74 10,64 22,70 34,56 46,62 58,46 70,52 82,34 94,40 102,28" pathLength="100"/></svg>
-              <span class="rip-new">389 ₪</span>
-            </div>
-            <span class="rip-label l-new">מחיר בלאק פריידיי, רק עכשיו</span>
-          </div>
-          <p class="jump-warn">⚠ המחיר קופץ בחזרה ל-888 ₪ כשהטיימר נגמר</p>
-          <p class="cond">מבצע בלאק פריידיי של פעם בשנה, ל-3 שעות בלבד. אין הארכות.</p>
-          <p class="sale-note"><b>אין צורך בקוד קופון.</b> ההנחה כבר קיימת במחיר.</p>
+          <p class="off-badge">מחיר היום בלבד</p>
+          <span class="now">790 ₪</span>
+          <p class="jump-warn">⚠ מחר ב-18:00 המחיר עולה ל-<b>1,200 ₪</b></p>
+          <p class="cond">790 ₪ עד מחר ב-18:00. מרגע שהטיימר נגמר המחיר עולה.</p>
         </div>
         <div class="reg-only">
-          <span class="now">888 ₪</span>
-          <p class="inst">או 296 ₪ ב-3 תשלומים</p>
+          <span class="now">1,200 ₪</span>
         </div>
       </div>
-      <a class="btn buy" id="buy" href="https://pay.grow.link/NjM1MDI~cb0a01f50d9418cecfa27849cfd9fcdb-Mzk4OTAwMQ" rel="noopener">אני נכנסת לממלכה<small>גישה מיידית · <span class="sale-only">389 ₪ במקום 888 ₪ · בלאק פריידיי</span><span class="reg-only">888 ₪</span></small></a>
+      <a class="btn buy" id="buy" href="https://pay.grow.link/NjM1MDI~cb0a01f50d9418cecfa27849cfd9fcdb-Mzk4OTAwMQ" rel="noopener">אני נכנסת לממלכה<small>גישה מיידית · <span class="sale-only">790 ₪ · עולה מחר ל-1,200 ₪</span><span class="reg-only">1,200 ₪</span></small></a>
       <p class="fine2">כולל מע״מ · כל הממלכה נפתחת לך מיד · גישה לכל החיים · מכל מקום, בקצב שלך</p>
       <p class="fine2 terms-line">בלחיצה על הכפתור את מאשרת את <a href="terms.html">התקנון</a>: <strong>מרגע הרכישה לא ניתן לקבל החזר</strong>, והמוצר אינו מתחייב לתוצאה ואינו מחליף ייעוץ מקצועי.</p>
     </div>
@@ -1041,7 +1044,7 @@
 </footer>
 
 
-<div class="sticky" id="sticky"><a class="btn" href="#join">אני נכנסת לממלכה<small><span class="sale-only">BLACK FRIDAY · 389 ₪ · קופץ ל-888 בעוד <b data-t="full">00:00:00</b></span><span class="reg-only">888 ₪ · או 296 ₪ ב-3 תשלומים</span></small></a></div>
+<div class="sticky" id="sticky"><a class="btn" href="#join">אני נכנסת לממלכה<small><span class="sale-only">790 ₪ · עולה ל-1,200 בעוד <b data-t="full">00:00:00</b></span><span class="reg-only">1,200 ₪</span></small></a></div>
 
 <script>
   // reveal on scroll
@@ -1080,10 +1083,10 @@
   })();
 
   // ---- מבצע: למלא ----
-  // תאריך ושעת סיום המבצע (לפי שעון UTC). אחרי הזמן הזה הדף חוזר אוטומטית למחיר הרגיל, 888 ₪.
-  var SALE_END = "2026-11-27T14:11:25Z";   // 27.11.2026 16:11 שעון ישראל
+  // תאריך ושעת העלאת המחיר (לפי שעון UTC). אחרי הזמן הזה הדף עובר אוטומטית למחיר הרגיל, 1,200 ₪.
+  var SALE_END = "2026-12-03T16:00:00Z";   // 03.12.2026 18:00 שעון ישראל
   // להפסקה מיידית של המבצע בדף (למשל כשנרשמו 25 נשים): לשנות ל-false
-  var SALE_ACTIVE = false;
+  var SALE_ACTIVE = true;
   // קישורי התשלום ב-GROW: מחיר מבצע (555 ₪) ומחיר רגיל (888 ₪). חשוב שיתאימו למחיר שמוגדר בכל קישור.
   var PAY_SALE = "https://pay.grow.link/NjM1MDI~cb0a01f50d9418cecfa27849cfd9fcdb-Mzk4OTAwMQ";
   var PAY_REGULAR = "https://pay.grow.link/NjM1MDI~cb0a01f50d9418cecfa27849cfd9fcdb-Mzk4OTAwMQ";
